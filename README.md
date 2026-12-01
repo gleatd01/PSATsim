@@ -18,7 +18,7 @@ Inspired by **PSATSim** ([original WCAE paper](https://www.taha-lab.org/psatsim/
 ```bash
 python -m venv .venv
 # Activate venv (macOS/Linux: source .venv/bin/activate | Windows: .venv\Scripts\activate)
-pip install -r requirements.txt
+pip install -r requirements-local.txt
 
 # Native Flutter desktop app
 python main.py

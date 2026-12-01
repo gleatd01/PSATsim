@@ -1,3 +1,1 @@
 flet>=1.0.0
-flet-desktop>=1.0.0
-flet-web>=1.0.0
