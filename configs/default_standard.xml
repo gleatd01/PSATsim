@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<psatsim_config>
+  <general>
+    <superscalar_factor>4</superscalar_factor>
+    <rename_entries>16</rename_entries>
+    <reorder_entries>20</reorder_entries>
+    <trace_file>traces/compress.tra</trace_file>
+    <output_file>satsim.out</output_file>
+    <seed>42</seed>
+  </general>
+  <execution>
+    <eu_architecture>Standard</eu_architecture>
+    <rs_architecture>Distributed</rs_architecture>
+    <rs_per_buffer>2</rs_per_buffer>
+    <alu_units>2</alu_units>
+    <integer_units>2</integer_units>
+    <fp_units>2</fp_units>
+    <iadd_units>2</iadd_units>
+    <imult_units>1</imult_units>
+    <idiv_units>1</idiv_units>
+    <fpadd_units>1</fpadd_units>
+    <fpmult_units>1</fpmult_units>
+    <fpdiv_units>1</fpdiv_units>
+    <fpsqrt_units>1</fpsqrt_units>
+    <load_units>1</load_units>
+    <store_units>1</store_units>
+    <branch_units>2</branch_units>
+    <memory_units>1</memory_units>
+  </execution>
+  <memory_branch>
+    <memory_architecture>L1 and System</memory_architecture>
+    <branch_misspeculation>true</branch_misspeculation>
+    <speculative_accuracy>98.00</speculative_accuracy>
+    <system_mem_latency>20</system_mem_latency>
+    <l1_code_latency>1</l1_code_latency>
+    <l1_code_hitrate>99.00</l1_code_hitrate>
+    <l1_data_latency>1</l1_data_latency>
+    <l1_data_hitrate>97.00</l1_data_hitrate>
+    <l2_latency>6</l2_latency>
+    <l2_hitrate>95.00</l2_hitrate>
+  </memory_branch>
+</psatsim_config>
