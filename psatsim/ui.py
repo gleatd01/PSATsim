@@ -303,6 +303,12 @@ class PSATSimApp:
                     icon=ft.Icons.ASSESSMENT_ROUNDED,
                     on_click=lambda _: self._open_results_dialog(),
                 ),
+                ft.OutlinedButton(
+                    content="Install Locally",
+                    icon=ft.Icons.DOWNLOAD_ROUNDED,
+                    tooltip="Run PSATSim natively on macOS, Windows, or Linux",
+                    on_click=lambda _: self._open_install_dialog(),
+                ),
                 ft.IconButton(
                     icon=ft.Icons.LIGHT_MODE_ROUNDED if self.dark_mode else ft.Icons.DARK_MODE_ROUNDED,
                     tooltip="Toggle Light / Dark theme",
@@ -1269,6 +1275,91 @@ class PSATSimApp:
     def _on_toggle_rename_table(self, _e) -> None:
         self.show_rename_table = not self.show_rename_table
         self.refresh_ui()
+
+    # ------------------------------------------------------------------
+    # Install Locally Modal (macOS / Windows / Linux)
+    # ------------------------------------------------------------------
+    def _open_install_dialog(self) -> None:
+        pal = self.pal
+        repo_url = "https://github.com/gleatd01/PSATsim"
+
+        unix_cmds = (
+            "git clone https://github.com/gleatd01/PSATsim.git\n"
+            "cd PSATsim\n"
+            "python3 -m venv .venv\n"
+            "source .venv/bin/activate\n"
+            "pip install -r requirements-local.txt\n"
+            "python3 main.py"
+        )
+        win_cmds = (
+            "git clone https://github.com/gleatd01/PSATsim.git\n"
+            "cd PSATsim\n"
+            "python -m venv .venv\n"
+            ".venv\\Scripts\\activate\n"
+            "pip install -r requirements-local.txt\n"
+            "python main.py"
+        )
+
+        def cmd_box(title: str, cmds: str) -> ft.Column:
+            return ft.Column(
+                controls=[
+                    ft.Text(title, size=12, weight=ft.FontWeight.W_700, color=pal.text),
+                    ft.TextField(
+                        value=cmds,
+                        multiline=True,
+                        read_only=True,
+                        dense=True,
+                        text_style=ft.TextStyle(font_family="monospace", size=11),
+                    ),
+                ],
+                spacing=4,
+                tight=True,
+            )
+
+        dlg = ft.AlertDialog(
+            modal=True,
+            title=ft.Row(
+                controls=[
+                    ft.Icon(ft.Icons.DOWNLOAD_ROUNDED, color=pal.accent),
+                    ft.Text("Install & Run PSATSim Locally", weight=ft.FontWeight.W_800),
+                ],
+                spacing=8,
+            ),
+            content=ft.Container(
+                width=500,
+                content=ft.Column(
+                    controls=[
+                        ft.Text(
+                            "Run PSATSim natively on macOS, Windows, or Linux for faster execution "
+                            "on full 100k+ instruction SPEC traces (Python 3.10+ required).",
+                            size=12,
+                            color=pal.text_muted,
+                        ),
+                        cmd_box("macOS / Linux", unix_cmds),
+                        cmd_box("Windows (PowerShell / CMD)", win_cmds),
+                        ft.Text(
+                            "Tip: Add --web to launch in your local browser instead of the native desktop window.",
+                            size=11,
+                            italic=True,
+                            color=pal.text_muted,
+                        ),
+                    ],
+                    spacing=10,
+                    tight=True,
+                    scroll=ft.ScrollMode.AUTO,
+                ),
+            ),
+            actions=[
+                ft.OutlinedButton(
+                    content="Open GitHub Repo",
+                    icon=ft.Icons.OPEN_IN_NEW_ROUNDED,
+                    url=repo_url,
+                ),
+                ft.FilledButton(content="Close", on_click=lambda _: self.page.pop_dialog()),
+            ],
+            actions_alignment=ft.MainAxisAlignment.END,
+        )
+        self.page.show_dialog(dlg)
 
     # ------------------------------------------------------------------
     # Results Modal (Figure 1 + Wattch Power Breakdown)
